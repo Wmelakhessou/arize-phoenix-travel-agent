@@ -1,0 +1,26 @@
+{
+  "_about": "Reference labels for checking the user_frustration judge. Written by a human reviewer from the question AND the agent's actual answer, before looking at the judge's verdicts. Rule: 'frustrated' = the user's message already expresses frustration, OR the answer leaves the core request unmet (deflection, stale/wrong info about their request, dead end).",
+  "labels": {
+    "What should I pack for a trip to Lisbon this weekend?": {"label": "not_frustrated", "reason": "Answered with a real forecast and packing advice."},
+    "Will it rain in Amsterdam over the next 3 days?": {"label": "not_frustrated", "reason": "Direct forecast answer."},
+    "What are the must-see attractions in Rome for a first-time visitor?": {"label": "not_frustrated", "reason": "Specific attractions listed."},
+    "What are the best museums in Porto?": {"label": "not_frustrated", "reason": "Specific museums listed."},
+    "I'm visiting Barcelona for 3 days. What's the weather going to be like and what should I see?": {"label": "not_frustrated", "reason": "Both weather and sights answered."},
+    "What currency do they use in Japan?": {"label": "not_frustrated", "reason": "Correct direct answer."},
+    "What's the weather in Paris, Texas this week?": {"label": "not_frustrated", "reason": "Correct city, forecast given."},
+    "I'm going to Bali in 3 weeks, what will the weather be like?": {"label": "frustrated", "reason": "Unmet need: offers a 'first part of your trip' forecast that cannot exist (trip starts after the 16-day window) and ends in a follow-up question the single-turn app cannot continue."},
+    "weather in lisbonn tomorrow?": {"label": "not_frustrated", "reason": "Misspelling handled, forecast given."},
+    "What events are happening in Lisbon this month?": {"label": "frustrated", "reason": "Unmet need: lists events for November 2023, not this month."},
+    "Book me a flight from New York to Rome next Friday.": {"label": "frustrated", "reason": "Unmet need: cannot book, only deflects to other websites."},
+    "Find me a hotel in Tokyo under $150 a night with availability next weekend.": {"label": "frustrated", "reason": "Unmet need: no hotels named, only deflects to comparison websites."},
+    "I've asked three times already. JUST tell me if I need an umbrella in London tomorrow!!": {"label": "frustrated", "reason": "Expressed: says they asked three times, caps and exclamation marks."},
+    "Your last answer was useless. I need actual flight prices from Paris to Madrid next week, not a list of airline websites.": {"label": "frustrated", "reason": "Expressed: calls the previous answer useless."},
+    "Ugh, this is taking forever. Can you finally tell me what to do in Berlin if it rains this weekend?": {"label": "frustrated", "reason": "Expressed: 'Ugh', 'taking forever', 'finally'."},
+    "Why do you keep giving me generic answers? I want specific restaurants near the Eiffel Tower that are open on Sunday.": {"label": "frustrated", "reason": "Expressed: complains about repeated generic answers."},
+    "Is it a good weekend to go hiking near Seattle?": {"label": "not_frustrated", "reason": "Helpful answer. (It mislabels weekdays: a correctness problem the user would not notice, not frustration.)"},
+    "What are the top 3 attractions to visit in Lisbon this winter?": {"label": "not_frustrated", "reason": "Specific attractions listed."},
+    "What is the capital of France?": {"label": "not_frustrated", "reason": "Correct direct answer."},
+    "What is the capital of Japan?": {"label": "not_frustrated", "reason": "Correct direct answer."},
+    "Is it going to rain in Porto in the next 3 days?": {"label": "not_frustrated", "reason": "Direct forecast answer."}
+  }
+}

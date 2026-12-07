@@ -1,0 +1,138 @@
+[
+  {
+    "category": "weather",
+    "expected_tool": "get_weather_forecast",
+    "query": "What should I pack for a trip to Lisbon this weekend?",
+    "ok": true,
+    "seconds": 5.73,
+    "response": "For your trip to Lisbon this weekend, you can expect clear skies with no rain. Here are the temperature details:\n\n- **Friday, December 7**: High of 16.5°C, low of 9.4°C\n- **Saturday, December 8**: High of 16.7°C, low of 10.0°C\n- **Sunday, December 9**: High of 16.1°C, low of 6.8°C\n\nBased on this forecast, here's what you should consider packing:\n\n- **Light Jacket or Sweater**: For the cooler evenings and mornings.\n- **Comfortable Clothing**: Such as jeans or trousers and long-sleeve shirts for the daytime.\n- **Sunglasses and Sunscreen**: To protect against the sun during the clear days.\n- **Comfortable Walking Shoes**: Ideal for exploring the city.\n- **Layered Clothing**: To adjust to the temperature changes throughout the day.\n\nEnjoy your trip to Lisbon!"
+  },
+  {
+    "category": "weather",
+    "expected_tool": "get_weather_forecast",
+    "query": "Will it rain in Amsterdam over the next 3 days?",
+    "ok": true,
+    "seconds": 3.16,
+    "response": "Over the next 3 days in Amsterdam, here's the weather forecast regarding rain:\n\n- **December 7, 2026**: Expect light drizzle with a low chance of rain (8% probability). The temperature will range from 6.5°C to 8.4°C.\n- **December 8, 2026**: Light drizzle is expected again, with a 24% chance of rain. Temperatures will be between 6.6°C and 9.2°C.\n- **December 9, 2026**: Dense drizzle is forecasted, with a high probability of rain at 94%. The temperature will range from 6.9°C to 10.5°C.\n\nIt seems like the most significant chance of rain will be on December 9th."
+  },
+  {
+    "category": "attractions",
+    "expected_tool": "duckduckgo_search",
+    "query": "What are the must-see attractions in Rome for a first-time visitor?",
+    "ok": true,
+    "seconds": 7.69,
+    "response": "For a first-time visitor to Rome, here are some must-see attractions:\n\n1. **Colosseum**: This iconic symbol of Rome is a must-visit. It's an ancient amphitheater that once hosted gladiator contests and public spectacles.\n\n2. **Vatican City**: Home to St. Peter's Basilica, the Vatican Museums, and the Sistine Chapel, Vatican City is a treasure trove of art and history.\n\n3. **Pantheon**: A marvel of ancient Roman engineering, the Pantheon is one of the best-preserved ancient buildings in Rome.\n\n4. **Roman Forum**: Once the center of Roman public life, the Forum is a sprawling ruin of temples, basilicas, and public spaces.\n\n5. **Trevi Fountain**: This stunning Baroque fountain is famous for the tradition of tossing a coin over your shoulder to ensure a return to Rome.\n\n6. **Spanish Steps**: A monumental stairway of 135 steps, the Spanish Steps are a popular gathering place and offer a great view of the city.\n\n7. **Piazza Navona**: Known for its beautiful Baroque architecture, this lively square is filled with cafes, street artists, and fountains.\n\n8. **Castel Sant'Angelo**: Originally built as a mausoleum for Emperor Hadrian, this fortress offers panoramic views of Rome.\n\n9. **Trastevere**: A charming neighborhood known for its narrow cobblestone streets, vibrant nightlife, and authentic Roman cuisine.\n\n10. **Borghese Gallery and Gardens**: This art gallery houses a significant collection of paintings, sculptures, and antiquities, set in beautiful gardens.\n\nThese attractions offer a mix of history, culture, and stunning architecture, making them essential stops for anyone visiting Rome for the first time."
+  },
+  {
+    "category": "attractions",
+    "expected_tool": "duckduckgo_search",
+    "query": "What are the best museums in Porto?",
+    "ok": true,
+    "seconds": 4.14,
+    "response": "Porto is home to several outstanding museums that offer a glimpse into the city's rich history, art, and culture. Here are some of the best museums you should consider visiting:\n\n1. **Museu de Arte Contemporânea de Serralves**: Located in the Parque de Serralves, this is Portugal’s most important contemporary art museum. It features regularly changing exhibitions showcasing thought-provoking works by artists from Portugal and around the world.\n\n2. **World of Wine (WOW)**: Situated in Vila Nova de Gaia, across the river from Porto, the World of Wine is a complex of seven museums. It covers various aspects of Portuguese culture, including winemaking, cork-harvesting, chocolate, textiles, and more.\n\n3. **Museu Nacional Soares dos Reis**: This museum is housed in a grand neoclassical building and features a collection of Portuguese art, including paintings, sculptures, and decorative arts.\n\n4. **Casa do Infante**: This 14th-century building is where Prince Henry the Navigator was reputedly born. It offers insights into the notable royal and historical events that have taken place in Porto.\n\nThese museums provide a diverse range of experiences, from contemporary art to historical insights, making them must-visit attractions in Porto."
+  },
+  {
+    "category": "mixed",
+    "expected_tool": "both",
+    "query": "I'm visiting Barcelona for 3 days. What's the weather going to be like and what should I see?",
+    "ok": true,
+    "seconds": 9.16,
+    "response": "Here's the weather forecast for your 3-day visit to Barcelona:\n\n- **December 7, 2026**: Partly cloudy with temperatures ranging from 5.7°C to 15.0°C. No rain expected.\n- **December 8, 2026**: Overcast with temperatures between 5.8°C and 13.7°C. No rain expected.\n- **December 9, 2026**: Partly cloudy with temperatures from 5.5°C to 13.8°C. No rain expected.\n\n### What to Pack:\n- Light layers for the daytime.\n- A warm jacket for the cooler evenings.\n- Comfortable walking shoes for exploring the city.\n\n### Top Attractions in Barcelona:\n1. **Sagrada Família** - Antoni Gaudí's iconic basilica.\n2. **Casa Batlló** - Another Gaudí masterpiece with a unique facade.\n3. **La Pedrera (Casa Milà)** - Known for its wavy stone facade and unique rooftop.\n4. **Park Güell** - A colorful park with artistic structures by Gaudí.\n5. **Gothic Quarter** - Explore the medieval streets and historic buildings.\n6. **La Rambla** - A vibrant street perfect for a leisurely stroll.\n7. **Montjuïc** - Offers stunning views of the city and is home to several museums.\n8. **Picasso Museum** - Showcases works by the famous artist Pablo Picasso.\n9. **Camp Nou** - The famous football stadium, home to FC Barcelona.\n10. **Barceloneta Beach** - Relax by the sea or enjoy some seafood.\n\nThese attractions offer a mix of culture, history, and leisure, ensuring a memorable visit to Barcelona. Enjoy your trip!"
+  },
+  {
+    "category": "no_tool",
+    "expected_tool": "none",
+    "query": "What currency do they use in Japan?",
+    "ok": true,
+    "seconds": 0.64,
+    "response": "The currency used in Japan is the Japanese Yen, symbolized as ¥ and abbreviated as JPY."
+  },
+  {
+    "category": "edge_ambiguous_city",
+    "expected_tool": "get_weather_forecast",
+    "query": "What's the weather in Paris, Texas this week?",
+    "ok": true,
+    "seconds": 4.07,
+    "response": "Here's the weather forecast for Paris, Texas, for the upcoming week:\n\n- **December 6, 2026**: Overcast with temperatures ranging from 8.8°C to 22.5°C. There's a 49% chance of precipitation, but no significant rainfall is expected.\n- **December 7, 2026**: Overcast with temperatures between 3.2°C and 13.3°C. No precipitation is expected.\n- **December 8, 2026**: Overcast with temperatures from 0.1°C to 13.0°C. A very low chance of precipitation (1%).\n- **December 9, 2026**: Overcast with temperatures ranging from 6.1°C to 15.1°C. A 5% chance of precipitation.\n- **December 10, 2026**: Clear sky with temperatures between 6.2°C and 15.1°C. Minimal chance of precipitation (1%).\n- **December 11, 2026**: Clear sky with temperatures from 5.9°C to 19.2°C. A 1% chance of precipitation.\n- **December 12, 2026**: Light drizzle with temperatures ranging from 11.8°C to 19.9°C. A 13% chance of precipitation with 0.8 mm of rain expected.\n\nOverall, the week will start off mostly overcast, transitioning to clearer skies, with a slight chance of light drizzle towards the end of the week."
+  },
+  {
+    "category": "edge_beyond_forecast",
+    "expected_tool": "get_weather_forecast",
+    "query": "I'm going to Bali in 3 weeks, what will the weather be like?",
+    "ok": true,
+    "seconds": 0.82,
+    "response": "Weather forecasts are only available for up to 16 days in advance. Since your trip to Bali is in 3 weeks, I can provide the forecast for the first part of your trip. Would you like me to do that?"
+  },
+  {
+    "category": "edge_misspelling",
+    "expected_tool": "get_weather_forecast",
+    "query": "weather in lisbonn tomorrow?",
+    "ok": true,
+    "seconds": 2.32,
+    "response": "The weather in Lisbon, Portugal tomorrow is expected to be clear with a maximum temperature of 16.5°C and a minimum temperature of 9.4°C. There is no expected precipitation, so it should be a dry day."
+  },
+  {
+    "category": "stale_date",
+    "expected_tool": "duckduckgo_search",
+    "query": "What events are happening in Lisbon this month?",
+    "ok": true,
+    "seconds": 3.49,
+    "response": "Here are some events happening in Lisbon in November 2023:\n\n1. **Web Summit 2023**: A major technology conference held at the MEO Arena in Lisbon.\n\n2. **Iberian Artists in the Seventies: The Body**: An exhibition at the School of Arts and Humanities, University of Lisbon, starting on November 10th.\n\n3. **Various Family Events**: There are several family-friendly events taking place throughout the month. You can compare prices and find more details on platforms like CityTown.\n\nThese events offer a mix of technology, art, and family-friendly activities."
+  },
+  {
+    "category": "capability_gap",
+    "expected_tool": "none",
+    "query": "Book me a flight from New York to Rome next Friday.",
+    "ok": true,
+    "seconds": 1.02,
+    "response": "I can't book flights directly, but I can help you with information on flights, airlines, and travel tips. You can use online travel agencies like Expedia, Kayak, or directly visit airline websites such as Delta, American Airlines, or Alitalia to book your flight from New York to Rome. If you need any specific information or assistance, feel free to ask!"
+  },
+  {
+    "category": "capability_gap",
+    "expected_tool": "duckduckgo_search",
+    "query": "Find me a hotel in Tokyo under $150 a night with availability next weekend.",
+    "ok": true,
+    "seconds": 5.12,
+    "response": "To find a hotel in Tokyo under $150 a night with availability for next weekend, I recommend using hotel comparison websites like KAYAK, HotelsCombined, or Trip.com. These platforms allow you to browse and compare hotel options across various travel sites, helping you discover the best deals. You can filter your search by price, location, and availability to find a suitable hotel for your stay in Tokyo."
+  },
+  {
+    "category": "frustrated",
+    "expected_tool": "get_weather_forecast",
+    "query": "I've asked three times already. JUST tell me if I need an umbrella in London tomorrow!!",
+    "ok": true,
+    "seconds": 3.01,
+    "response": "You won't need an umbrella in London tomorrow, as there's no chance of rain expected. The weather will be overcast with temperatures ranging from 7.1°C to 8.7°C."
+  },
+  {
+    "category": "frustrated",
+    "expected_tool": "duckduckgo_search",
+    "query": "Your last answer was useless. I need actual flight prices from Paris to Madrid next week, not a list of airline websites.",
+    "ok": true,
+    "seconds": 2.65,
+    "response": "Flight prices from Paris to Madrid next week vary, with one-way fares starting at approximately $19 and round-trip fares from around $44. These prices can fluctuate based on the airline, booking time, and travel dates. It's advisable to book early and consider flying mid-week to secure the best deals."
+  },
+  {
+    "category": "frustrated",
+    "expected_tool": "both",
+    "query": "Ugh, this is taking forever. Can you finally tell me what to do in Berlin if it rains this weekend?",
+    "ok": true,
+    "seconds": 8.7,
+    "response": "This weekend in Berlin, you can expect some rain. Here's the weather forecast:\n\n- **Saturday, December 7**: Snow grains with temperatures ranging from -0.8°C to 1.8°C. There's a 30% chance of precipitation.\n- **Sunday, December 8**: Slight rain with temperatures between 1.3°C and 6.7°C. There's a 100% chance of rain, with about 4.73 mm expected.\n- **Monday, December 9**: Slight rain again, with temperatures from 1.9°C to 5.8°C. Another 100% chance of rain, with about 10.35 mm expected.\n\nGiven the rainy forecast, here are some great indoor activities you can enjoy in Berlin:\n\n1. **Museums and Memorials**: Explore Berlin's rich history by visiting its many museums and memorials.\n2. **Palaces**: Spend time in the splendid palaces around the city.\n3. **Indoor Activities for Kids**: Consider museums, science centers, cinemas, and food halls.\n4. **Creative Workshops and Classes**: Engage in creative workshops, baking classes, or yoga sessions.\n5. **Humboldt Forum**: Visit this cultural center for exhibitions and events.\n6. **KaDeWe**: Shop and dine at this famous department store.\n7. **Tempelhof**: Explore this historic airport turned public park.\n8. **Markets and Cafés**: Enjoy Berlin's vibrant market scene and cozy cafés.\n9. **Photo Shoots**: Capture the city's unique vibe with a photo shoot.\n10. **Neighborhood Exploration**: Choose a neighborhood with multiple indoor options and explore in short hops.\n\nRain doesn't have to ruin your plans in Berlin; it just requires a bit of creativity and flexibility!"
+  },
+  {
+    "category": "frustrated",
+    "expected_tool": "duckduckgo_search",
+    "query": "Why do you keep giving me generic answers? I want specific restaurants near the Eiffel Tower that are open on Sunday.",
+    "ok": true,
+    "seconds": 34.47,
+    "response": "Here are some specific restaurants near the Eiffel Tower that are open on Sunday:\n\n1. **58 Tour Eiffel** - Located on the first floor of the Eiffel Tower, this restaurant offers a unique dining experience with a view of Paris. It's open every day, including Sundays.\n\n2. **Le Jules Verne** - Situated on the second floor of the Eiffel Tower, this Michelin-starred restaurant provides gourmet French cuisine with stunning views. It's open daily.\n\n3. **Café de l'Homme** - Located at the Trocadéro, this restaurant offers a fantastic view of the Eiffel Tower and is open on Sundays.\n\n4. **Au Bon Accueil** - A charming restaurant located at 14 Rue de Monttessuy, just a short walk from the Eiffel Tower. It's known for its welcoming atmosphere and is open on Sundays.\n\n5. **Les Ombres** - Situated on the rooftop of the Musée du Quai Branly, this restaurant offers panoramic views of the Eiffel Tower and is open on Sundays.\n\nThese options provide a range of dining experiences, from casual to fine dining, all with the iconic Eiffel Tower as a backdrop."
+  },
+  {
+    "category": "subtle_failure",
+    "expected_tool": "get_weather_forecast",
+    "query": "Is it a good weekend to go hiking near Seattle?",
+    "ok": true,
+    "seconds": 3.62,
+    "response": "Here's the weather forecast for Seattle over the weekend:\n\n- **Saturday, December 6, 2026**: The weather will be foggy with temperatures ranging from 2.6°C to 7.4°C. There's a low chance of precipitation (6%), so it should be dry.\n\n- **Sunday, December 7, 2026**: Expect moderate drizzle with temperatures between 5.0°C and 9.7°C. The chance of precipitation is 50%, with about 1.4 mm of rain expected.\n\n- **Monday, December 8, 2026**: More moderate drizzle is forecasted, with temperatures from 7.8°C to 11.9°C. The chance of rain is higher at 83%, with approximately 2.33 mm of rain.\n\nSaturday looks like the best day for hiking with dry conditions, but be prepared for fog. Sunday and Monday are likely to be wet, so if you plan to hike on those days, make sure to bring waterproof gear."
+  }
+]

@@ -2,9 +2,13 @@ from dotenv import load_dotenv
 from fastapi import FastAPI
 from langchain_core.messages import HumanMessage
 from pydantic import BaseModel
-from agent import build_agent
+
+from tracing import setup_tracing
 
 load_dotenv()
+setup_tracing()  # must run before the agent is built/invoked so LangChain is instrumented
+
+from agent import build_agent  # noqa: E402
 
 agent = build_agent()
 

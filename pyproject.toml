@@ -7,7 +7,7 @@ readme = "README.md"
 package-mode = false
 
 [tool.poetry.dependencies]
-python = "^3.11"
+python = ">=3.11,<3.15"
 langgraph = "^0.2"
 langchain = "^0.3"
 langchain-community = "^0.3"
@@ -16,6 +16,13 @@ ddgs = "^9.0"
 python-dotenv = "^1.0"
 fastapi = "^0.115"
 uvicorn = "^0.32"
+arize-phoenix-otel = "^0.17.3"
+openinference-instrumentation-langchain = "^0.1.91"
+httpx = "^0.29.0"
+arize-phoenix-client = "^3.8.0"
+pandas = "^3.1.2"
+pyarrow = "^26.0.1"
+arize-phoenix-evals = "^3.10.0"
 
 [build-system]
 requires = ["poetry-core"]

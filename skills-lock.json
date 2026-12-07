@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "skills": {
+    "phoenix-cli": {
+      "source": "Arize-ai/phoenix",
+      "sourceType": "github",
+      "skillPath": "skills/phoenix-cli/SKILL.md",
+      "computedHash": "1de8d22dcadc9c5ef4acd058037b93ee259cc4abef824466e8a6a3f81ad3df2c"
+    },
+    "phoenix-error-analysis": {
+      "source": "Arize-ai/phoenix",
+      "sourceType": "github",
+      "skillPath": "skills/phoenix-error-analysis/SKILL.md",
+      "computedHash": "ce95124be65dc1079e3afb9ebdbbe3dfcff3c33809ec7427e4aaabc3e44f2a19"
+    },
+    "phoenix-evals": {
+      "source": "Arize-ai/phoenix",
+      "sourceType": "github",
+      "skillPath": "skills/phoenix-evals/SKILL.md",
+      "computedHash": "22146b0e118c5356a9aca10acccd105d75eb6603d046f6f087f487682287912a"
+    },
+    "phoenix-experiments": {
+      "source": "Arize-ai/phoenix",
+      "sourceType": "github",
+      "skillPath": "skills/phoenix-experiments/SKILL.md",
+      "computedHash": "5301b7b773ddfed8a299d5325399905b197b87ab1d9bddd8c7c629769ad28ebb"
+    },
+    "phoenix-harbor": {
+      "source": "Arize-ai/phoenix",
+      "sourceType": "github",
+      "skillPath": "skills/phoenix-harbor/SKILL.md",
+      "computedHash": "d63cf88ad39a39cda3fd711502e13786fdafd53a91f6a18a9fdddc97fff478bb"
+    },
+    "phoenix-judge-alignment": {
+      "source": "Arize-ai/phoenix",
+      "sourceType": "github",
+      "skillPath": "skills/phoenix-judge-alignment/SKILL.md",
+      "computedHash": "ce8bb1c0dcc13af18dc8db03bbffded1597810dc0746ccd4908416a331e4ee4b"
+    },
+    "phoenix-tracing": {
+      "source": "Arize-ai/phoenix",
+      "sourceType": "github",
+      "skillPath": "skills/phoenix-tracing/SKILL.md",
+      "computedHash": "edf8cd6cb26fe39e010f653e7d2b6905c6e17717778e63c06862e2e46f5d6e65"
+    }
+  }
+}
