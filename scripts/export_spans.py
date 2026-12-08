@@ -12,11 +12,15 @@ Usage:
 
 import argparse
 import os
+import sys
 from pathlib import Path
 
-from phoenix.client import Client
-
 ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT))  # make tracing.py importable from scripts/
+
+from phoenix.client import Client  # noqa: E402
+
+from tracing import phoenix_base_url  # noqa: E402
 
 
 def main() -> None:
@@ -24,8 +28,10 @@ def main() -> None:
     parser.add_argument("--project", default=os.getenv("PHOENIX_PROJECT_NAME", "travel-agent"))
     args = parser.parse_args()
 
-    client = Client(base_url=os.getenv("PHOENIX_COLLECTOR_ENDPOINT", "http://localhost:6006"))
+    client = Client(base_url=phoenix_base_url())
     spans = client.spans.get_spans_dataframe(project_identifier=args.project, limit=100_000, timeout=60)
+    if spans.empty:
+        sys.exit(f"No spans found in project '{args.project}' at {phoenix_base_url()}. Nothing written.")
 
     out_dir = ROOT / "data"
     out_dir.mkdir(exist_ok=True)

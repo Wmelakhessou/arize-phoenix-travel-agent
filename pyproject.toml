@@ -1,8 +1,8 @@
 [tool.poetry]
-name = "se-interview"
+name = "arize-phoenix-travel-agent"
 version = "0.1.0"
-description = "A simple LangGraph agent with web search capability"
-authors = ["Your Name <your.email@example.com>"]
+description = "LangGraph travel agent (web search + weather tools) instrumented with Arize Phoenix, with a user frustration eval"
+authors = ["Wmelakhessou <209827007+Wmelakhessou@users.noreply.github.com>"]
 readme = "README.md"
 package-mode = false
 

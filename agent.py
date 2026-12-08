@@ -47,10 +47,9 @@ def tool_node(state: MessagesState) -> dict:
     """Execute tool calls from the last message."""
     result = []
     for tool_call in state["messages"][-1].tool_calls:
-        tool = tools_by_name[tool_call["name"]]
         try:
-            observation = tool.invoke(tool_call["args"])
-        except Exception as exc:  # e.g. invalid arguments from the LLM: report back, don't crash the run
+            observation = tools_by_name[tool_call["name"]].invoke(tool_call["args"])
+        except Exception as exc:  # unknown tool or invalid arguments from the LLM: report back, don't crash
             observation = {"status": "error", "error": f"{type(exc).__name__}: {exc}"}
         # Structured (dict) tool output is serialized to JSON for the LLM; plain strings pass through.
         content = observation if isinstance(observation, str) else json.dumps(observation, ensure_ascii=False)

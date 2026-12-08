@@ -17,22 +17,27 @@ Usage:
 
 import json
 import os
+import sys
 from pathlib import Path
 
-import pandas as pd
-from dotenv import load_dotenv
-from phoenix.client import Client
-from phoenix.client.types.spans import SpanQuery
-from phoenix.evals import LLM, ClassificationEvaluator, evaluate_dataframe
-from phoenix.evals.utils import to_annotation_dataframe
-from phoenix.otel import register
-
 ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT))  # make tracing.py importable from scripts/
+
+import pandas as pd  # noqa: E402
+from dotenv import load_dotenv  # noqa: E402
+from phoenix.client import Client  # noqa: E402
+from phoenix.client.types.spans import SpanQuery  # noqa: E402
+from phoenix.evals import LLM, ClassificationEvaluator, evaluate_dataframe  # noqa: E402
+from phoenix.evals.utils import to_annotation_dataframe  # noqa: E402
+from phoenix.otel import register  # noqa: E402
+
+from tracing import phoenix_base_url  # noqa: E402
+
 load_dotenv(ROOT / ".env")
 
 APP_PROJECT = os.getenv("PHOENIX_PROJECT_NAME", "travel-agent")
 EVAL_PROJECT = f"{APP_PROJECT}-evals"
-PHOENIX_URL = "http://localhost:6006"
+PHOENIX_URL = phoenix_base_url()
 JUDGE_MODEL = "gpt-4o"
 EVAL_NAME = "user_frustration"
 EVAL_VERSION = "v1"
@@ -81,8 +86,16 @@ def main() -> None:
         timeout=60,
     )
     print(f"Read {len(roots)} root spans (traces) from project '{APP_PROJECT}'")
+    # A request that errored has no final answer to judge: skip it and say how many were skipped.
+    no_output = roots["attributes.output.value"].isna()
+    if no_output.any():
+        print(f"Skipping {no_output.sum()} traces with no output (the app errored)")
+        roots = roots[~no_output]
+    if roots.empty:
+        sys.exit("Nothing to score.")
 
     # 2. Build the judge's inputs, keeping the span id index so verdicts go back onto the right span.
+    # request_date is the trace's start time in UTC (Phoenix stores timestamps in UTC).
     eval_df = pd.DataFrame(
         {
             "user_message": roots["attributes.input.value"].apply(lambda v: message_text(v, 0)),
@@ -124,27 +137,33 @@ def main() -> None:
     for _, row in scored.sort_values("judge_label").iterrows():
         print(f"[{row['judge_label']:>14}] {row['user_message'][:70]}")
     n_frustrated = (scored["judge_label"] == "frustrated").sum()
-    print(f"\nFrustrated: {n_frustrated} of {len(scored)} traces ({n_frustrated / len(scored):.0%})")
+    if len(scored):
+        print(f"\nFrustrated: {n_frustrated} of {len(scored)} traces ({n_frustrated / len(scored):.0%})")
 
     # 5. Check the judge against our reference labels (evaluating the evaluator).
+    # Labels are keyed by question text, so a question asked twice shares one label.
     reference = json.loads((ROOT / "data" / "frustration_labels.json").read_text())["labels"]
     scored["reference_label"] = scored["user_message"].map(lambda q: reference.get(q, {}).get("label"))
-    compared = scored[scored["reference_label"].notna()]
-    agree = (compared["judge_label"] == compared["reference_label"]).sum()
-    tp = ((compared["judge_label"] == "frustrated") & (compared["reference_label"] == "frustrated")).sum()
-    fp = ((compared["judge_label"] == "frustrated") & (compared["reference_label"] == "not_frustrated")).sum()
-    fn = ((compared["judge_label"] == "not_frustrated") & (compared["reference_label"] == "frustrated")).sum()
-    print(f"\n--- Judge vs reference labels ({len(compared)} labelled records) ---")
-    print(f"Agreement: {agree}/{len(compared)} ({agree / len(compared):.0%})")
-    print(f"Precision on 'frustrated': {tp}/{tp + fp}   Recall on 'frustrated': {tp}/{tp + fn}")
-    for _, row in compared[compared["judge_label"] != compared["reference_label"]].iterrows():
-        print(f"\nDISAGREE  judge={row['judge_label']}  reference={row['reference_label']}")
-        print(f"  Q: {row['user_message'][:100]}")
-        print(f"  Judge: {row['judge_explanation'][:300]}")
-
     out = ROOT / "data" / "frustration_eval_results.csv"
     scored[["user_message", "assistant_response", "request_date", "judge_label", "judge_explanation", "reference_label"]].to_csv(out)
     print(f"\nSaved results to {out.relative_to(ROOT)}")
+
+    compared = scored[scored["reference_label"].notna()]
+    if compared.empty:
+        print("No traces match the reference labels; skipping the judge check.")
+    else:
+        agree = (compared["judge_label"] == compared["reference_label"]).sum()
+        tp = ((compared["judge_label"] == "frustrated") & (compared["reference_label"] == "frustrated")).sum()
+        fp = ((compared["judge_label"] == "frustrated") & (compared["reference_label"] == "not_frustrated")).sum()
+        fn = ((compared["judge_label"] == "not_frustrated") & (compared["reference_label"] == "frustrated")).sum()
+        print(f"\n--- Judge vs reference labels ({len(compared)} labelled records) ---")
+        print(f"Agreement: {agree}/{len(compared)} ({agree / len(compared):.0%})")
+        print(f"Precision on 'frustrated': {tp}/{tp + fp}   Recall on 'frustrated': {tp}/{tp + fn}")
+        for _, row in compared[compared["judge_label"] != compared["reference_label"]].iterrows():
+            print(f"\nDISAGREE  judge={row['judge_label']}  reference={row['reference_label']}")
+            print(f"  Q: {row['user_message'][:100]}")
+            print(f"  Judge: {row['judge_explanation'][:300]}")
+
     tracer_provider.force_flush()  # make sure the judge's spans reach Phoenix before exiting
 
 

@@ -46,9 +46,11 @@ def main() -> None:
                   f"{item['category']:<22} {item['query'][:60]}")
             results.append({**item, "ok": ok, "seconds": round(seconds, 2), "response": answer})
 
-    RESULTS_FILE.parent.mkdir(exist_ok=True)
-    RESULTS_FILE.write_text(json.dumps(results, indent=2, ensure_ascii=False))
-    print(f"\n{sum(r['ok'] for r in results)}/{len(results)} succeeded. Responses saved to {RESULTS_FILE.relative_to(ROOT)}")
+    # A single-category run gets its own file, so it never overwrites the full demo results.
+    results_file = RESULTS_FILE.with_name(f"query_results_{args.only}.json") if args.only else RESULTS_FILE
+    results_file.parent.mkdir(exist_ok=True)
+    results_file.write_text(json.dumps(results, indent=2, ensure_ascii=False))
+    print(f"\n{sum(r['ok'] for r in results)}/{len(results)} succeeded. Responses saved to {results_file.relative_to(ROOT)}")
     print("Open Phoenix: http://localhost:6006  (project: travel-agent)")
 
 

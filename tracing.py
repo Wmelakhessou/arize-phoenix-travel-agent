@@ -20,15 +20,23 @@ DEFAULT_PHOENIX_URL = "http://localhost:6006"  # local Phoenix server
 _initialized = False
 
 
+def phoenix_base_url() -> str:
+    """Phoenix server URL from PHOENIX_COLLECTOR_ENDPOINT (with or without /v1/traces) or the local default.
+
+    Shared by the app (to send traces) and the scripts (to read spans and log annotations).
+    """
+    url = os.getenv("PHOENIX_COLLECTOR_ENDPOINT", DEFAULT_PHOENIX_URL).rstrip("/")
+    return url.removesuffix("/v1/traces")
+
+
 def _http_traces_endpoint() -> str:
-    """Phoenix base URL (PHOENIX_COLLECTOR_ENDPOINT or local default) -> its OTLP/HTTP traces endpoint."""
-    base = os.getenv("PHOENIX_COLLECTOR_ENDPOINT", DEFAULT_PHOENIX_URL).rstrip("/")
-    return base if base.endswith("/v1/traces") else f"{base}/v1/traces"
+    """The Phoenix server's OTLP/HTTP traces endpoint."""
+    return f"{phoenix_base_url()}/v1/traces"
 
 
 def setup_tracing() -> None:
     global _initialized
-    if _initialized:  # avoid double-instrumenting (e.g. with uvicorn --reload)
+    if _initialized:  # guard against calling setup_tracing() twice in the same process
         return
 
     tracer_provider = register(

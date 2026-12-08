@@ -13,8 +13,8 @@ from agent import build_agent  # noqa: E402
 agent = build_agent()
 
 app = FastAPI(
-    title="LangGraph Agent API",
-    description="A simple API for interacting with a LangGraph agent that can search the web",
+    title="Travel Agent API",
+    description="A LangGraph travel assistant with web search and weather forecast tools, traced with Arize Phoenix",
     version="0.1.0",
 )
 
