@@ -57,7 +57,7 @@ and feeds the result back, and the loop repeats until the LLM answers without ca
 ├── data/
 │   ├── spans_travel-agent.{parquet,csv}   # exported spans
 │   ├── query_results.json                 # the agent's responses to the demo queries
-│   ├── frustration_labels.json            # human reference labels used to check the judge
+│   ├── frustration_labels.json            # reviewed reference labels used to check the judge
 │   └── frustration_eval_results.csv       # judge verdicts, explanations, reference labels
 └── .agents/skills, .claude/skills          # Phoenix agent skills (installed with the PX CLI)
 ```
@@ -253,8 +253,10 @@ poetry run python scripts/eval_frustration.py
 
 - Scored 24, failed 0. **7 frustrated (29%)**: 4 expressed frustration, and 3 unmet needs (flight
   booking, Tokyo hotel, Lisbon events "November 2023").
-- **The judge was checked against human reference labels** ([`data/frustration_labels.json`](data/frustration_labels.json),
-  written from each question and the actual answer before reading the verdicts):
+- **The judge was checked against reference labels** ([`data/frustration_labels.json`](data/frustration_labels.json)).
+  They were drafted with AI assistance from each question and the actual answer before the judge ran,
+  then reviewed and approved by the author. The judge never sees them; the script compares them with
+  the judge's verdicts afterwards, in code:
 
 | Metric | Value |
 | --- | --- |
@@ -291,7 +293,8 @@ is versioned, and is ready for an experiment that tests a fix against it.
   `session.id` would enable Phoenix **Sessions** and the pre-built `UserFrictionEvaluator`.
 - **More evals:** a correctness eval (dates, weekdays), plus Phoenix's pre-built `ToolSelectionEvaluator`
   and `ToolResponseHandlingEvaluator` for the agent's tool use.
-- **Judge alignment:** grow the human-labelled set and iterate on the judge (see the
+- **Judge alignment:** grow the reference set with labels from domain reviewers, store them in Phoenix
+  as human annotations next to the judge's, and iterate on the judge (see the
   `phoenix-judge-alignment` skill).
 - `days=1` returns the forecast for today in the city's timezone. "Tomorrow" questions are only right
   when the timezone difference happens to make it so.

@@ -1,5 +1,5 @@
 {
-  "_about": "Reference labels for checking the user_frustration judge. Written by a human reviewer from the question AND the agent's actual answer, before looking at the judge's verdicts. Rule: 'frustrated' = the user's message already expresses frustration, OR the answer leaves the core request unmet (deflection, stale/wrong info about their request, dead end).",
+  "_about": "Reference labels (ground truth) for checking the user_frustration judge; the judge never sees them. Drafted with AI assistance from each question AND the agent's actual answer, before the judge was run, then reviewed and approved by the author. Rule: 'frustrated' = the user's message already expresses frustration, OR the answer leaves the core request unmet (deflection, stale/wrong info about their request, dead end).",
   "labels": {
     "What should I pack for a trip to Lisbon this weekend?": {"label": "not_frustrated", "reason": "Answered with a real forecast and packing advice."},
     "Will it rain in Amsterdam over the next 3 days?": {"label": "not_frustrated", "reason": "Direct forecast answer."},
